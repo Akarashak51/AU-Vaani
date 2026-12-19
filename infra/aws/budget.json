@@ -1,0 +1,9 @@
+{
+  "BudgetName": "au-vaani-monthly-credit-guard",
+  "BudgetLimit": {
+    "Amount": "50",
+    "Unit": "USD"
+  },
+  "TimeUnit": "MONTHLY",
+  "BudgetType": "COST"
+}

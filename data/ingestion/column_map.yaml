@@ -1,0 +1,56 @@
+# Flexible Excel column header mapping for AUreka UC3 Dummy Data Workbook.
+# Each canonical field lists accepted header aliases (matched case-insensitively, ignoring spaces/underscores).
+# Update aliases if the official HackerEarth workbook uses different column names.
+
+sheets:
+  customer_master: ["Customer_Master", "Customer Master", "Customers"]
+  transactions: ["Last_5_Transactions", "Last 5 Transactions", "Transactions"]
+
+customer_master:
+  cif_id: ["CIF_ID", "CIF ID", "CIF"]
+  full_name: ["Customer_Name", "Customer Name", "Name", "Full Name"]
+  mobile: ["Mobile No", "Mobile_No", "Mobile_Number", "Mobile Number", "Mobile", "Phone"]
+  customer_segment: ["Customer_Segment", "Segment"]
+
+  savings_slots:
+    - number: ["Savings Acct 1", "Savings_Acct_1_No", "Savings Account 1 Number", "Account_1_Number", "SA1_Number"]
+      type: ["Savings_Acct_1_Type", "Savings Account 1 Type", "Account_1_Type", "SA1_Type"]
+      balance: ["Balance 1", "Savings_Acct_1_Balance", "Savings Account 1 Balance", "Account_1_Balance", "SA1_Balance"]
+    - number: ["Savings Acct 2", "Savings_Acct_2_No", "Savings Account 2 Number", "Account_2_Number", "SA2_Number"]
+      type: ["Savings_Acct_2_Type", "Savings Account 2 Type", "Account_2_Type", "SA2_Type"]
+      balance: ["Balance 2", "Savings_Acct_2_Balance", "Savings Account 2 Balance", "Account_2_Balance", "SA2_Balance"]
+    - number: ["Savings Acct 3", "Savings_Acct_3_No", "Savings Account 3 Number", "Account_3_Number", "SA3_Number"]
+      type: ["Savings_Acct_3_Type", "Savings Account 3 Type", "Account_3_Type", "SA3_Type"]
+      balance: ["Balance 3", "Savings_Acct_3_Balance", "Savings Account 3 Balance", "Account_3_Balance", "SA3_Balance"]
+
+  fd_balance: ["FD_Balance", "FD Balance", "Fixed Deposit Balance"]
+  fd_rate: ["FD_Interest_Rate", "FD Interest Rate", "FD Rate"]
+  fd_start_date: ["FD_Start_Date", "FD Start Date"]
+  fd_maturity_date: ["FD_Maturity_Date", "FD Maturity Date"]
+  fd_ref_last4: ["FD_Ref_Last4", "FD Ref Last4", "FD_Number"]
+
+  loan_type: ["Loan_Type", "Loan Type"]
+  loan_balance: ["Loan_Balance", "Loan Balance", "Loan Outstanding"]
+  emi_amount: ["EMI_Amount", "EMI Amount", "EMI"]
+  emis_paid: ["EMIs_Paid", "EMIs Paid", "EMI Paid"]
+  emis_left: ["EMIs_Left", "EMIs Left", "EMI Left", "EMIs Remaining"]
+  emi_due_date: ["EMI_Due_Date", "EMI Due Date"]
+
+  debit_card_last4: ["Debit_Card_Last4", "Debit Card Last 4", "Debit Card Last 4 Digits"]
+  debit_ecom: ["Debit_ECOM_Status", "ECOM_Status", "ECOM"]
+  debit_pos: ["Debit_POS_Status", "POS_Status", "POS"]
+  debit_atm: ["Debit_ATM_Status", "ATM_Status", "ATM"]
+
+  cc_last4: ["Credit_Card_Last4", "Credit Card Last 4", "Credit Card Last 4 Digits"]
+  cc_type: ["Credit_Card_Type", "Credit Card Type"]
+  cc_outstanding: ["Credit_Card_Outstanding", "CC Outstanding", "Outstanding"]
+  cc_limit: ["Credit_Card_Limit", "CC Limit", "Limit", "Credit Limit"]
+  cc_bill_date: ["Credit_Card_Bill_Date", "CC Bill Date", "Bill Date"]
+  cc_due_date: ["Credit_Card_Due_Date", "CC Due Date", "Due Date"]
+
+transactions:
+  account_number: ["Account No", "Account_No", "Account_Number", "Account Number", "Acct_No"]
+  txn_date: ["Date", "Txn_Date", "Transaction Date"]
+  description: ["Txn Description", "Txn_Description", "Description", "Narration", "Particulars"]
+  txn_type: ["Credit_Debit", "Credit/Debit", "Type", "Txn_Type"]
+  amount: ["Amount", "Amount_INR", "Transaction Amount"]

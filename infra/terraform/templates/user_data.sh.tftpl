@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+dnf update -y
+dnf install -y docker jq awscli-2
+systemctl enable --now docker
+usermod -aG docker ec2-user || true
+
+mkdir -p /opt/au-vaani
+cat <<'ENVFETCH' > /opt/au-vaani/sync_env.sh
+#!/usr/bin/env bash
+set -euo pipefail
+aws secretsmanager get-secret-value \
+  --region "${aws_region}" \
+  --secret-id "${secret_id}" \
+  --query SecretString \
+  --output text | jq -r 'to_entries | .[] | "\(.key)=\(.value)"' > /opt/au-vaani/.env
+chmod 600 /opt/au-vaani/.env
+ENVFETCH
+chmod +x /opt/au-vaani/sync_env.sh
+
+cat <<EOF > /opt/au-vaani/IMAGES.env
+AWS_REGION=${aws_region}
+BACKEND_IMAGE=${backend_repo}:latest
+FRONTEND_IMAGE=${frontend_repo}:latest
+LOG_GROUP_NAME=${log_group_name}
+EOF

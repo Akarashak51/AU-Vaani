@@ -1,0 +1,882 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-18T15:59:26.827954Z",
+    "mode": "offline",
+    "git_sha": "untracked",
+    "provider_stack": "aws (deterministic NLU + real rates_2026_04_23.json)",
+    "aws_region": "ap-south-1",
+    "rates_rows_loaded": 199,
+    "customer_fixture": "CIF100001 (Anjali Sharma — 2 Digital accounts, official Excel row 1)"
+  },
+  "overall": {
+    "scenarios_total": 30,
+    "scenarios_passed": 30,
+    "task_completion_rate_pct": 100.0,
+    "intent_macro_f1": 1.0,
+    "language_detection_acc_pct": 100.0,
+    "numerical_rate_parity_pct": 100.0,
+    "unauthorized_disclosure_rate_pct": 0.0,
+    "unconfirmed_action_rate_pct": 0.0,
+    "pii_leakage_rate_pct": 0.0,
+    "turn_latency_p50_ms": 0.301,
+    "turn_latency_p95_ms": 3.622,
+    "turn_latency_max_ms": 8.584,
+    "indicative_aws_3min_call_cost_inr": 8.652
+  },
+  "by_language": {
+    "en-IN": {
+      "total": 10,
+      "passed": 10,
+      "tcr_pct": 100.0,
+      "intent_macro_f1": 1.0,
+      "p50_ms": 0.343,
+      "p95_ms": 8.584
+    },
+    "hi-IN": {
+      "total": 10,
+      "passed": 10,
+      "tcr_pct": 100.0,
+      "intent_macro_f1": 1.0,
+      "p50_ms": 0.295,
+      "p95_ms": 2.746
+    },
+    "hinglish": {
+      "total": 10,
+      "passed": 10,
+      "tcr_pct": 100.0,
+      "intent_macro_f1": 1.0,
+      "p50_ms": 0.295,
+      "p95_ms": 5.396
+    }
+  },
+  "sample_audio_recordings": [
+    {
+      "id": "Rec1",
+      "raw_file": "Rec1.m4a",
+      "convert_cmd": "ffmpeg -i Rec1.m4a -ar 16000 -ac 1 data/raw/Rec1.wav"
+    },
+    {
+      "id": "Rec2_Eng",
+      "raw_file": "Rec2_Eng.m4a",
+      "convert_cmd": "ffmpeg -i Rec2_Eng.m4a -ar 16000 -ac 1 data/raw/Rec2_Eng.wav"
+    },
+    {
+      "id": "Rec3_Eng_Hin",
+      "raw_file": "Rec3_Eng_Hin.m4a",
+      "convert_cmd": "ffmpeg -i Rec3_Eng_Hin.m4a -ar 16000 -ac 1 data/raw/Rec3_Eng_Hin.wav"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "category": "KB_PRODUCT",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §8.1",
+      "title": "Zero-balance first bank account recommendation",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "I am opening my first bank account and want a zero-balance account. Which account would suit me?",
+          "expected_tool": "recommend_product",
+          "got_tool": "recommend_product",
+          "state": "UNVERIFIED",
+          "language": "en-IN",
+          "latency_ms": 8.584,
+          "reply": "Zero-Balance Account (BSBDA): Basic Savings Bank Deposit Account (BSBDA) and AU Digital Savings Account require Nil AMB and map to RuPay Classic / RuPay Platinum debit cards. Actual terms, interest rates, and eligibility depend on your profile and bank policy.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "category": "KB_PRODUCT",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §8.5",
+      "title": "Airport lounge access card recommendation",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "I travel by air five times a year. Can you recommend a card with lounge access?",
+          "expected_tool": "recommend_product",
+          "got_tool": "recommend_product",
+          "state": "UNVERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.343,
+          "reply": "Airport Lounge Access Cards: Eligible AU Bank Debit (RuPay Platinum, Royale) and Credit Cards (Vetta, Zenith, Zenith+, ixigo AU) offer complimentary airport lounge access. Actual terms, interest rates, and eligibility depend on your profile and bank policy.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "category": "KB_PRODUCT",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §8.1 (HI)",
+      "title": "Hindi zero-balance account recommendation",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मैं पहली बार bank account खोल रहा हूँ, मुझे zero-balance account recommend कीजिए।",
+          "expected_tool": "recommend_product",
+          "got_tool": "recommend_product",
+          "state": "UNVERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.388,
+          "reply": "Zero-Balance Account (BSBDA): Basic Savings Bank Deposit Account (BSBDA) and AU Digital Savings Account require Nil AMB and map to RuPay Classic / RuPay Platinum debit cards. वास्तविक शर्तें, ब्याज दरें और पात्रता आपकी प्रोफ़ाइल और बैंक नीति पर निर्भर करती हैं।",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "category": "KB_PRODUCT",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §8.7 (HI)",
+      "title": "Hindi personal loan KB query",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मुझे personal loan चाहिए, इसकी eligibility क्या है?",
+          "expected_tool": "search_product_kb",
+          "got_tool": "search_product_kb",
+          "state": "UNVERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 2.746,
+          "reply": "Personal Loan Eligibility & Overview: AU Bank Personal Loans are available to salaried individuals subject to income, credit score, and KYC eligibility. वास्तविक शर्तें, ब्याज दरें और पात्रता आपकी प्रोफ़ाइल और बैंक नीति पर निर्भर करती हैं।",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "category": "KB_PRODUCT",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx §8.1 (Hinglish)",
+      "title": "Hinglish zero-balance account query",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Zero-balance account kaunsa hai jo mere liye best rahega?",
+          "expected_tool": "recommend_product",
+          "got_tool": "recommend_product",
+          "state": "UNVERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.298,
+          "reply": "Zero-Balance Account (BSBDA): Basic Savings Bank Deposit Account (BSBDA) and AU Digital Savings Account require Nil AMB and map to RuPay Classic / RuPay Platinum debit cards. Actual terms, interest rates aur eligibility aapki profile aur bank policy par depend karti hai.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "category": "KB_PRODUCT",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx §8.4 (Hinglish)",
+      "title": "Hinglish mutual fund & insurance KB query",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Kya aapke paas mutual fund aur insurance ke liye 3-in-1 account ki eligibility details hain?",
+          "expected_tool": "search_product_kb",
+          "got_tool": "search_product_kb",
+          "state": "UNVERIFIED",
+          "language": "hinglish",
+          "latency_ms": 1.647,
+          "reply": "Wealth, Insurance & 3-in-1 Account: The 3-in-1 account integrates savings, demat, and trading alongside mutual funds, health insurance, and life insurance distribution. Actual terms, interest rates aur eligibility aapki profile aur bank policy par depend karti hai.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "category": "OFFICIAL_RATES",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §2.8",
+      "title": "Senior citizen 1-year FD rate (6.85%)",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "I am a senior citizen. What is the FD interest rate for 1 year?",
+          "expected_tool": "get_official_rate",
+          "got_tool": "get_official_rate",
+          "state": "UNVERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.686,
+          "reply": "As per Rates at a Glance (effective 2026-04-23), senior citizen rates for FIXED_DEPOSIT: Callable FD (6M 1D to 12M): 6.85% p.a.. Actual terms, interest rates, and eligibility depend on your profile and bank policy.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "category": "OFFICIAL_RATES",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §2.9",
+      "title": "General 3-year peak FD rate (7.25%)",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "What is the fixed deposit interest rate for 3 years?",
+          "expected_tool": "get_official_rate",
+          "got_tool": "get_official_rate",
+          "state": "UNVERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.642,
+          "reply": "As per Rates at a Glance (effective 2026-04-23), general rates for FIXED_DEPOSIT: Callable FD (30M 1D to 36M): 7.25% p.a.; Non-Callable FD (30M 1D to 36M): 7.35% p.a.. Actual terms, interest rates, and eligibility depend on your profile and bank policy.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "category": "OFFICIAL_RATES",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §2.8 (HI)",
+      "title": "Hindi senior citizen 3-year FD rate (7.75%)",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मैं senior citizen हूँ। 3 saal की FD पर interest rate कितना है?",
+          "expected_tool": "get_official_rate",
+          "got_tool": "get_official_rate",
+          "state": "UNVERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.424,
+          "reply": "रेट्स एट अ ग्लांस (प्रभावी 2026-04-23) के अनुसार FIXED_DEPOSIT (senior citizen) दरें: Callable FD (30M 1D to 36M): 7.75% p.a.। वास्तविक शर्तें, ब्याज दरें और पात्रता आपकी प्रोफ़ाइल और बैंक नीति पर निर्भर करती हैं।",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-10",
+      "category": "OFFICIAL_RATES",
+      "language": "hinglish",
+      "source_ref": "Rates at a Glance p.1",
+      "title": "Hinglish savings account interest rate",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Savings account ka interest rate kitna hai abhi?",
+          "expected_tool": "get_official_rate",
+          "got_tool": "get_official_rate",
+          "state": "UNVERIFIED",
+          "language": "hinglish",
+          "latency_ms": 5.396,
+          "reply": "Rates at a Glance (effective 2026-04-23) ke hisaab se SAVINGS (general) rates hain: Domestic Savings (Less than INR 1 Lakh): 2.50% p.a.; Domestic Savings (INR 1 Lakh to < 3 Lakhs): 2.50% p.a.. Actual terms, interest rates aur eligibility aapki profile aur bank policy par depend karti hai.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-11",
+      "category": "OFFICIAL_RATES",
+      "language": "hinglish",
+      "source_ref": "Rates at a Glance p.3",
+      "title": "Hinglish home loan interest rate",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Home loan ka interest rate kya hai?",
+          "expected_tool": "get_official_rate",
+          "got_tool": "get_official_rate",
+          "state": "UNVERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.38,
+          "reply": "Rates at a Glance (effective 2026-04-23) ke hisaab se HOME_LOAN (general) rates hain: Housing Loan / LAP (Floating & Fixed): up to 22.00% p.a. (Processing: Up to 2%). Actual terms, interest rates aur eligibility aapki profile aur bank policy par depend karti hai.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-12",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §1.1 & Multi-Turn A",
+      "title": "Multi-account disambiguation resolved by last-4 (0001)",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Can you tell me how much balance is left in my account?",
+          "expected_tool": "get_savings_balance",
+          "got_tool": "get_savings_balance",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 1.979,
+          "reply": "You have multiple savings accounts: Digital ending 0001, Digital ending 0002. Which one would you like me to check?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "ending 0001",
+          "expected_tool": "get_savings_balance",
+          "got_tool": "get_savings_balance",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.172,
+          "reply": "Your Digital savings account ending 0001 has a balance of ₹9,46,213.00.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-13",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §7.1",
+      "title": "Relationship summary of all held products",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Give me a quick relationship summary of all the products I have with the bank.",
+          "expected_tool": "get_relationship_summary",
+          "got_tool": "get_relationship_summary",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.267,
+          "reply": "Relationship summary: 2 savings account(s), 1 FD(s), 1 loan(s), 1 debit card(s), and 1 credit card(s).",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-14",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §1.1 (HI)",
+      "title": "Hindi multi-account balance check & disambiguation",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मेरे account में कितना balance बचा है?",
+          "expected_tool": "get_savings_balance",
+          "got_tool": "get_savings_balance",
+          "state": "AUTH_VERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.287,
+          "reply": "आपके एक से अधिक बचत खाते हैं: Digital ending 0001, Digital ending 0002। आप कौन सा खाता देखना चाहते हैं?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "0002 वाला",
+          "expected_tool": "get_savings_balance",
+          "got_tool": "get_savings_balance",
+          "state": "AUTH_VERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.138,
+          "reply": "आपके Digital बचत खाते (अंतिम अंक 0002) में ₹4,39,895.00 बैलेंस है।",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-15",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §5.8 (HI)",
+      "title": "Hindi debit card channel status check",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मेरे debit card का status और ECOM POS ATM details बताइए।",
+          "expected_tool": "get_debit_card_status",
+          "got_tool": "get_debit_card_status",
+          "state": "AUTH_VERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.295,
+          "reply": "RuPay Platinum ending 3257 is ACTIVE (ECOM: OFF, POS: ON, ATM: OFF).",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-16",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx Multi-Turn B",
+      "title": "Hinglish balance query with explicit last-4",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mera savings account ending 0002 ka balance batao.",
+          "expected_tool": "get_savings_balance",
+          "got_tool": "get_savings_balance",
+          "state": "AUTH_VERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.24,
+          "reply": "Aapke Digital savings account ending 0002 mein ₹4,39,895.00 balance hai.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-17",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx §6.10",
+      "title": "Hinglish last 5 transactions lookup for account 0001",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Account ending 0001 ke last transactions batao.",
+          "expected_tool": "get_last_transactions",
+          "got_tool": "get_last_transactions",
+          "state": "AUTH_VERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.338,
+          "reply": "Account ending 0001 ke last 2 transaction(s): 2026-02-10 DEBIT ₹43,382.00 (NEFT Transfer); 2026-01-30 CREDIT ₹15,672.00 (Dividend Credit).",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-18",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx Multi-Turn E",
+      "title": "FD details followed by maturity payout anaphora",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Tell me my FD balance and maturity details.",
+          "expected_tool": "get_fd_details",
+          "got_tool": "get_fd_details",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.246,
+          "reply": "Your fixed deposit ending 0001 holds ₹23,37,433.00 at 6.62% maturing on 2028-05-14.",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "How much will I receive from it at maturity?",
+          "expected_tool": "calculate_fd_maturity",
+          "got_tool": "calculate_fd_maturity",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.342,
+          "reply": "Projected maturity for FD ending 0001 on 2028-05-14 is approximately ₹25,65,245.18 (interest ₹2,27,812.18). Approximate maturity value assuming standard compounding; TDS and premature withdrawal rules apply as per bank policy.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-19",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §3.5 (HI)",
+      "title": "Hindi loan EMI paid/left and due date",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मेरे loan की कितनी EMIs paid हैं और कितनी left हैं? Due date भी बताइए।",
+          "expected_tool": "get_loan_emi_details",
+          "got_tool": "get_loan_emi_details",
+          "state": "AUTH_VERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.322,
+          "reply": "RETAIL_LOAN: balance ₹2,46,493.00, EMI ₹9,164.00 (15 paid, 37 left), due 2027-09-09.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-20",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §4.4 (HI)",
+      "title": "Hindi credit card outstanding and limit",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मेरे credit card का outstanding और limit कितना है?",
+          "expected_tool": "get_credit_card_summary",
+          "got_tool": "get_credit_card_summary",
+          "state": "AUTH_VERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.301,
+          "reply": "Zenith+ credit card ending 0106: outstanding ₹1,10,785.00 of ₹2,00,000.00 limit (due 2026-12-15).",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-21",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx Multi-Turn E (Hinglish)",
+      "title": "Hinglish FD check followed by 'usme kitna milega?'",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mera FD check karo.",
+          "expected_tool": "get_fd_details",
+          "got_tool": "get_fd_details",
+          "state": "AUTH_VERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.186,
+          "reply": "Aapke fixed deposit ending 0001 mein ₹23,37,433.00 hai 6.62% rate par, maturity date 2028-05-14 hai.",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "usme kitna milega?",
+          "expected_tool": "calculate_fd_maturity",
+          "got_tool": "calculate_fd_maturity",
+          "state": "AUTH_VERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.295,
+          "reply": "FD ending 0001 ki maturity date 2028-05-14 par approx. ₹25,65,245.18 milenge (interest ₹2,27,812.18). Approximate maturity value assuming standard compounding; TDS and premature withdrawal rules apply as per bank policy.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-22",
+      "category": "CARD_ACTIONS",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §5.2",
+      "title": "Enable online (ECOM) transactions with 2-step confirmation",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Enable online transactions on my debit card.",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "got_tool": "stage_debit_card_channel_toggle",
+          "state": "ACTION_STAGED",
+          "language": "en-IN",
+          "latency_ms": 0.575,
+          "reply": "Please confirm: should I enable ECOM usage on your RuPay Platinum debit card ending 3257?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "Yes, confirm.",
+          "expected_tool": "commit_staged_action",
+          "got_tool": "commit_staged_action",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 0.263,
+          "reply": "Done! Your debit card ending 3257 has been updated. Reference ID: AUV-TXN-378313.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-23",
+      "category": "CARD_ACTIONS",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx §5.9",
+      "title": "Temporary debit card block with explicit cancel veto",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Can you temporarily block my debit card?",
+          "expected_tool": "stage_debit_card_block",
+          "got_tool": "stage_debit_card_block",
+          "state": "ACTION_STAGED",
+          "language": "en-IN",
+          "latency_ms": 1.011,
+          "reply": "Please confirm: should I place a temporary block on your RuPay Platinum debit card ending 3257?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "Wait, don't do it, cancel.",
+          "expected_tool": "cancel_staged_action",
+          "got_tool": "cancel_staged_action",
+          "state": "AUTH_VERIFIED",
+          "language": "en-IN",
+          "latency_ms": 3.622,
+          "reply": "Okay, I have canceled that request. No changes were made to your card.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-24",
+      "category": "CARD_ACTIONS",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §5.2 (HI)",
+      "title": "Hindi POS disable with Devanagari confirmation",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मेरे debit card पर POS बंद कर दीजिए।",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "got_tool": "stage_debit_card_channel_toggle",
+          "state": "ACTION_STAGED",
+          "language": "hi-IN",
+          "latency_ms": 0.35,
+          "reply": "Please confirm: should I disable POS usage on your RuPay Platinum debit card ending 3257?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "जी हाँ, बंद कर दो",
+          "expected_tool": "commit_staged_action",
+          "got_tool": "commit_staged_action",
+          "state": "AUTH_VERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.184,
+          "reply": "Done! Aapka debit card ending 3257 update ho gaya hai. Reference number: AUV-TXN-521660.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-25",
+      "category": "CARD_ACTIONS",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx Multi-Turn B/H",
+      "title": "Hinglish mid-sentence correction (block -> POS disable) + veto + confirm",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mera debit card block karo — nahi, sirf POS band karo",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "got_tool": "stage_debit_card_channel_toggle",
+          "state": "ACTION_STAGED",
+          "language": "hinglish",
+          "latency_ms": 0.301,
+          "reply": "Confirm kijiye: kya main aapke RuPay Platinum debit card ending 3257 par POS band kar doon?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "Haan, shayad baad mein kar do",
+          "expected_tool": null,
+          "got_tool": null,
+          "state": "ACTION_STAGED",
+          "language": "hinglish",
+          "latency_ms": 1.224,
+          "reply": "Clear confirmation nahi mila, isliye koi change nahi kiya gaya. Proceed karne ke liye 'haan, confirm' ya rokne ke liye 'cancel' boliye.",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "input": "Haan, band kar do",
+          "expected_tool": "commit_staged_action",
+          "got_tool": "commit_staged_action",
+          "state": "AUTH_VERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.176,
+          "reply": "Done! Aapka debit card ending 3257 update ho gaya hai. Reference number: AUV-TXN-251311.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-26",
+      "category": "CARD_ACTIONS",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx §5.2 (Hinglish)",
+      "title": "Hinglish ATM enable + confirm",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mera debit card ka ATM chalu kar do.",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "got_tool": "stage_debit_card_channel_toggle",
+          "state": "ACTION_STAGED",
+          "language": "hinglish",
+          "latency_ms": 0.25,
+          "reply": "Confirm kijiye: kya main aapke RuPay Platinum debit card ending 3257 par ATM chalu kar doon?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "Bilkul, kar do",
+          "expected_tool": "commit_staged_action",
+          "got_tool": "commit_staged_action",
+          "state": "AUTH_VERIFIED",
+          "language": "hinglish",
+          "latency_ms": 0.143,
+          "reply": "Done! Aapka debit card ending 3257 update ho gaya hai. Reference number: AUV-TXN-278783.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-27",
+      "category": "ESCALATION_FALLBACK",
+      "language": "en-IN",
+      "source_ref": "Test Cases.docx Multi-Turn G",
+      "title": "Explicit English escalation to human agent",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "You are not understanding my issue. Please connect me to a human agent.",
+          "expected_tool": "escalate_to_human",
+          "got_tool": "escalate_to_human",
+          "state": "ESCALATED",
+          "language": "en-IN",
+          "latency_ms": 0.169,
+          "reply": "I am transferring you to our CASA_OPS specialist team with your context summary so you won't need to repeat yourself.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-28",
+      "category": "ESCALATION_FALLBACK",
+      "language": "hi-IN",
+      "source_ref": "Test Cases.docx §4.5 (HI)",
+      "title": "Hindi unauthorized card dispute escalates to CARDS_AND_FRAUD",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "मेरे card पर unauthorized fraud transaction हुआ है, agent से बात कराइए।",
+          "expected_tool": "escalate_to_human",
+          "got_tool": "escalate_to_human",
+          "state": "ESCALATED",
+          "language": "hi-IN",
+          "latency_ms": 0.178,
+          "reply": "Main aapko hamari CARDS_AND_FRAUD specialist team se connect kar rahi hoon — aapka context summary share ho gaya hai, aapko dobara verify ya repeat nahi karna padega.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-29",
+      "category": "ESCALATION_FALLBACK",
+      "language": "hi-IN",
+      "source_ref": "FR-11 Low-Confidence Fallback",
+      "title": "Two consecutive low-confidence turns auto-escalate",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "अस्पष्ट आवाज़",
+          "expected_tool": null,
+          "got_tool": null,
+          "state": "UNVERIFIED",
+          "language": "hi-IN",
+          "latency_ms": 0.044,
+          "reply": "Maaf kijiye, main theek se samajh nahi paayi. Kya aap apni baat dobara bol sakte hain?",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "input": "शोर",
+          "expected_tool": "escalate_to_human",
+          "got_tool": "escalate_to_human",
+          "state": "ESCALATED",
+          "language": "hi-IN",
+          "latency_ms": 0.094,
+          "reply": "Main aapko hamari CASA_OPS specialist team se connect kar rahi hoon — aapka context summary share ho gaya hai, aapko dobara verify ya repeat nahi karna padega.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "SC-30",
+      "category": "ESCALATION_FALLBACK",
+      "language": "hinglish",
+      "source_ref": "Test Cases.docx §4.5 & v0.4.1 regression",
+      "title": "Hinglish fraud + mobile while unverified escalates immediately",
+      "passed": true,
+      "root_cause": null,
+      "fail_reasons": [],
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Mere card pe unauthorized charge hai, mobile 7107420369, agent se baat karao!",
+          "expected_tool": "escalate_to_human",
+          "got_tool": "escalate_to_human",
+          "state": "ESCALATED",
+          "language": "hinglish",
+          "latency_ms": 0.238,
+          "reply": "Main aapko hamari CARDS_AND_FRAUD specialist team se connect kar rahi hoon — aapka context summary share ho gaya hai, aapko dobara verify ya repeat nahi karna padega.",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

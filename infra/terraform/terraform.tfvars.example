@@ -1,0 +1,13 @@
+aws_region         = "ap-south-1"
+owner_name         = "Akarashak Mishra"
+project_name       = "Akarashaks-Team-AU-Vaani"
+environment        = "staging"
+ec2_instance_type  = "t3.medium"
+rds_instance_class = "db.t3.micro"
+redis_node_type    = "cache.t4g.micro"
+log_retention_days = 7
+bedrock_model_id   = "in.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+# Keep false inside AUreka Searce-managed sandbox (SCP blocks budget edits)
+create_budget = false
+alert_email   = ""

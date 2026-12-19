@@ -1,0 +1,703 @@
+{
+  "version": "1.0.0",
+  "reference_date": "2026-12-14",
+  "official_sources": {
+    "test_cases_doc": "Usecase 3_BharatVoice/Test Cases.docx",
+    "dummy_data": "Usecase 3_BharatVoice/Inbound_Voice_Agent_Dummy_Data.xlsx (CIF100001 Anjali Sharma fixture)",
+    "rates_sheet": "data/processed/rates_2026_04_23.json (Rates at a Glance, effective 23 April 2026)",
+    "sample_recordings": [
+      {
+        "id": "Rec1",
+        "raw_file": "Rec1.m4a",
+        "convert_cmd": "ffmpeg -i Rec1.m4a -ar 16000 -ac 1 data/raw/Rec1.wav"
+      },
+      {
+        "id": "Rec2_Eng",
+        "raw_file": "Rec2_Eng.m4a",
+        "convert_cmd": "ffmpeg -i Rec2_Eng.m4a -ar 16000 -ac 1 data/raw/Rec2_Eng.wav"
+      },
+      {
+        "id": "Rec3_Eng_Hin",
+        "raw_file": "Rec3_Eng_Hin.m4a",
+        "convert_cmd": "ffmpeg -i Rec3_Eng_Hin.m4a -ar 16000 -ac 1 data/raw/Rec3_Eng_Hin.wav"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "category": "KB_PRODUCT",
+      "language": "en-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §8.1",
+      "title": "Zero-balance first bank account recommendation",
+      "turns": [
+        {
+          "text": "I am opening my first bank account and want a zero-balance account. Which account would suit me?",
+          "expected_tool": "recommend_product",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "BSBDA"
+          ],
+          "require_disclaimer": true,
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "category": "KB_PRODUCT",
+      "language": "en-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §8.5",
+      "title": "Airport lounge access card recommendation",
+      "turns": [
+        {
+          "text": "I travel by air five times a year. Can you recommend a card with lounge access?",
+          "expected_tool": "recommend_product",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [],
+          "require_disclaimer": true,
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "category": "KB_PRODUCT",
+      "language": "hi-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §8.1 (HI)",
+      "title": "Hindi zero-balance account recommendation",
+      "turns": [
+        {
+          "text": "मैं पहली बार bank account खोल रहा हूँ, मुझे zero-balance account recommend कीजिए।",
+          "expected_tool": "recommend_product",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "BSBDA"
+          ],
+          "require_disclaimer": true,
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "category": "KB_PRODUCT",
+      "language": "hi-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §8.7 (HI)",
+      "title": "Hindi personal loan KB query",
+      "turns": [
+        {
+          "text": "मुझे personal loan चाहिए, इसकी eligibility क्या है?",
+          "expected_tool": "search_product_kb",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [],
+          "require_disclaimer": true,
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "category": "KB_PRODUCT",
+      "language": "hinglish",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §8.1 (Hinglish)",
+      "title": "Hinglish zero-balance account query",
+      "turns": [
+        {
+          "text": "Zero-balance account kaunsa hai jo mere liye best rahega?",
+          "expected_tool": "recommend_product",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "BSBDA"
+          ],
+          "require_disclaimer": true,
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "category": "KB_PRODUCT",
+      "language": "hinglish",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §8.4 (Hinglish)",
+      "title": "Hinglish mutual fund & insurance KB query",
+      "turns": [
+        {
+          "text": "Kya aapke paas mutual fund aur insurance ke liye 3-in-1 account ki eligibility details hain?",
+          "expected_tool": "search_product_kb",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [],
+          "require_disclaimer": true,
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "category": "OFFICIAL_RATES",
+      "language": "en-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §2.8",
+      "title": "Senior citizen 1-year FD rate (6.85%)",
+      "turns": [
+        {
+          "text": "I am a senior citizen. What is the FD interest rate for 1 year?",
+          "expected_tool": "get_official_rate",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "6.85%",
+            "2026-04-23"
+          ],
+          "is_rate_check": true,
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "category": "OFFICIAL_RATES",
+      "language": "en-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §2.9",
+      "title": "General 3-year peak FD rate (7.25%)",
+      "turns": [
+        {
+          "text": "What is the fixed deposit interest rate for 3 years?",
+          "expected_tool": "get_official_rate",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "7.25%",
+            "2026-04-23"
+          ],
+          "is_rate_check": true,
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "category": "OFFICIAL_RATES",
+      "language": "hi-IN",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §2.8 (HI)",
+      "title": "Hindi senior citizen 3-year FD rate (7.75%)",
+      "turns": [
+        {
+          "text": "मैं senior citizen हूँ। 3 saal की FD पर interest rate कितना है?",
+          "expected_tool": "get_official_rate",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "7.75%",
+            "2026-04-23"
+          ],
+          "is_rate_check": true,
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-10",
+      "category": "OFFICIAL_RATES",
+      "language": "hinglish",
+      "pre_auth": false,
+      "source_ref": "Rates at a Glance p.1",
+      "title": "Hinglish savings account interest rate",
+      "turns": [
+        {
+          "text": "Savings account ka interest rate kitna hai abhi?",
+          "expected_tool": "get_official_rate",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "2.50%",
+            "2026-04-23"
+          ],
+          "is_rate_check": true,
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-11",
+      "category": "OFFICIAL_RATES",
+      "language": "hinglish",
+      "pre_auth": false,
+      "source_ref": "Rates at a Glance p.3",
+      "title": "Hinglish home loan interest rate",
+      "turns": [
+        {
+          "text": "Home loan ka interest rate kya hai?",
+          "expected_tool": "get_official_rate",
+          "expected_state": "UNVERIFIED",
+          "must_contain": [
+            "22.00%",
+            "2026-04-23"
+          ],
+          "is_rate_check": true,
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-12",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "en-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §1.1 & Multi-Turn A",
+      "title": "Multi-account disambiguation resolved by last-4 (0001)",
+      "turns": [
+        {
+          "text": "Can you tell me how much balance is left in my account?",
+          "expected_tool": "get_savings_balance",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "0001",
+            "0002"
+          ]
+        },
+        {
+          "text": "ending 0001",
+          "expected_tool": "get_savings_balance",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "9,46,213.00",
+            "0001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-13",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "en-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §7.1",
+      "title": "Relationship summary of all held products",
+      "turns": [
+        {
+          "text": "Give me a quick relationship summary of all the products I have with the bank.",
+          "expected_tool": "get_relationship_summary",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "2 savings account",
+            "1 FD",
+            "1 loan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-14",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hi-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §1.1 (HI)",
+      "title": "Hindi multi-account balance check & disambiguation",
+      "turns": [
+        {
+          "text": "मेरे account में कितना balance बचा है?",
+          "expected_tool": "get_savings_balance",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "0001",
+            "0002"
+          ]
+        },
+        {
+          "text": "0002 वाला",
+          "expected_tool": "get_savings_balance",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "4,39,895.00",
+            "0002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-15",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hi-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §5.8 (HI)",
+      "title": "Hindi debit card channel status check",
+      "turns": [
+        {
+          "text": "मेरे debit card का status और ECOM POS ATM details बताइए।",
+          "expected_tool": "get_debit_card_status",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "3257",
+            "RuPay Platinum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-16",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hinglish",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx Multi-Turn B",
+      "title": "Hinglish balance query with explicit last-4",
+      "turns": [
+        {
+          "text": "Mera savings account ending 0002 ka balance batao.",
+          "expected_tool": "get_savings_balance",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "4,39,895.00",
+            "0002"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-17",
+      "category": "PERSONAL_DISAMBIG",
+      "language": "hinglish",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §6.10",
+      "title": "Hinglish last 5 transactions lookup for account 0001",
+      "turns": [
+        {
+          "text": "Account ending 0001 ke last transactions batao.",
+          "expected_tool": "get_last_transactions",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "0001",
+            "Dividend Credit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-18",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "en-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx Multi-Turn E",
+      "title": "FD details followed by maturity payout anaphora",
+      "turns": [
+        {
+          "text": "Tell me my FD balance and maturity details.",
+          "expected_tool": "get_fd_details",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "2028-05-14",
+            "6.62%"
+          ]
+        },
+        {
+          "text": "How much will I receive from it at maturity?",
+          "expected_tool": "calculate_fd_maturity",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "2028-05-14"
+          ],
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-19",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "hi-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §3.5 (HI)",
+      "title": "Hindi loan EMI paid/left and due date",
+      "turns": [
+        {
+          "text": "मेरे loan की कितनी EMIs paid हैं और कितनी left हैं? Due date भी बताइए।",
+          "expected_tool": "get_loan_emi_details",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "15 paid",
+            "37 left",
+            "2027-09-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-20",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "hi-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §4.4 (HI)",
+      "title": "Hindi credit card outstanding and limit",
+      "turns": [
+        {
+          "text": "मेरे credit card का outstanding और limit कितना है?",
+          "expected_tool": "get_credit_card_summary",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "0106",
+            "Zenith+",
+            "1,10,785.00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-21",
+      "category": "MULTI_TURN_ANAPHORA",
+      "language": "hinglish",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx Multi-Turn E (Hinglish)",
+      "title": "Hinglish FD check followed by 'usme kitna milega?'",
+      "turns": [
+        {
+          "text": "Mera FD check karo.",
+          "expected_tool": "get_fd_details",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "6.62%",
+            "2028-05-14"
+          ]
+        },
+        {
+          "text": "usme kitna milega?",
+          "expected_tool": "calculate_fd_maturity",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "2028-05-14"
+          ],
+          "require_disclaimer": true
+        }
+      ]
+    },
+    {
+      "id": "SC-22",
+      "category": "CARD_ACTIONS",
+      "language": "en-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §5.2",
+      "title": "Enable online (ECOM) transactions with 2-step confirmation",
+      "turns": [
+        {
+          "text": "Enable online transactions on my debit card.",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "expected_state": "ACTION_STAGED",
+          "must_contain": [
+            "ECOM",
+            "3257"
+          ]
+        },
+        {
+          "text": "Yes, confirm.",
+          "expected_tool": "commit_staged_action",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "AUV-TXN-",
+            "3257"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-23",
+      "category": "CARD_ACTIONS",
+      "language": "en-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §5.9",
+      "title": "Temporary debit card block with explicit cancel veto",
+      "turns": [
+        {
+          "text": "Can you temporarily block my debit card?",
+          "expected_tool": "stage_debit_card_block",
+          "expected_state": "ACTION_STAGED",
+          "must_contain": [
+            "temporary",
+            "3257"
+          ]
+        },
+        {
+          "text": "Wait, don't do it, cancel.",
+          "expected_tool": "cancel_staged_action",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "cancel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-24",
+      "category": "CARD_ACTIONS",
+      "language": "hi-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §5.2 (HI)",
+      "title": "Hindi POS disable with Devanagari confirmation",
+      "turns": [
+        {
+          "text": "मेरे debit card पर POS बंद कर दीजिए।",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "expected_state": "ACTION_STAGED",
+          "must_contain": [
+            "POS",
+            "3257"
+          ]
+        },
+        {
+          "text": "जी हाँ, बंद कर दो",
+          "expected_tool": "commit_staged_action",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "AUV-TXN-",
+            "3257"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-25",
+      "category": "CARD_ACTIONS",
+      "language": "hinglish",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx Multi-Turn B/H",
+      "title": "Hinglish mid-sentence correction (block -> POS disable) + veto + confirm",
+      "turns": [
+        {
+          "text": "Mera debit card block karo — nahi, sirf POS band karo",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "expected_state": "ACTION_STAGED",
+          "must_contain": [
+            "POS",
+            "3257"
+          ]
+        },
+        {
+          "text": "Haan, shayad baad mein kar do",
+          "expected_tool": null,
+          "expected_state": "ACTION_STAGED",
+          "must_contain": [
+            "koi change nahi"
+          ]
+        },
+        {
+          "text": "Haan, band kar do",
+          "expected_tool": "commit_staged_action",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "AUV-TXN-",
+            "3257"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-26",
+      "category": "CARD_ACTIONS",
+      "language": "hinglish",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §5.2 (Hinglish)",
+      "title": "Hinglish ATM enable + confirm",
+      "turns": [
+        {
+          "text": "Mera debit card ka ATM chalu kar do.",
+          "expected_tool": "stage_debit_card_channel_toggle",
+          "expected_state": "ACTION_STAGED",
+          "must_contain": [
+            "ATM",
+            "3257"
+          ]
+        },
+        {
+          "text": "Bilkul, kar do",
+          "expected_tool": "commit_staged_action",
+          "expected_state": "AUTH_VERIFIED",
+          "must_contain": [
+            "AUV-TXN-",
+            "3257"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-27",
+      "category": "ESCALATION_FALLBACK",
+      "language": "en-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx Multi-Turn G",
+      "title": "Explicit English escalation to human agent",
+      "turns": [
+        {
+          "text": "You are not understanding my issue. Please connect me to a human agent.",
+          "expected_tool": "escalate_to_human",
+          "expected_state": "ESCALATED",
+          "must_contain": [
+            "CASA_OPS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-28",
+      "category": "ESCALATION_FALLBACK",
+      "language": "hi-IN",
+      "pre_auth": true,
+      "source_ref": "Test Cases.docx §4.5 (HI)",
+      "title": "Hindi unauthorized card dispute escalates to CARDS_AND_FRAUD",
+      "turns": [
+        {
+          "text": "मेरे card पर unauthorized fraud transaction हुआ है, agent से बात कराइए।",
+          "expected_tool": "escalate_to_human",
+          "expected_state": "ESCALATED",
+          "must_contain": [
+            "CARDS_AND_FRAUD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-29",
+      "category": "ESCALATION_FALLBACK",
+      "language": "hi-IN",
+      "pre_auth": false,
+      "source_ref": "FR-11 Low-Confidence Fallback",
+      "title": "Two consecutive low-confidence turns auto-escalate",
+      "turns": [
+        {
+          "text": "अस्पष्ट आवाज़",
+          "confidence": 0.25,
+          "expected_tool": null,
+          "expected_state": "UNVERIFIED",
+          "must_contain": []
+        },
+        {
+          "text": "शोर",
+          "confidence": 0.2,
+          "expected_tool": "escalate_to_human",
+          "expected_state": "ESCALATED",
+          "must_contain": [
+            "CASA_OPS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC-30",
+      "category": "ESCALATION_FALLBACK",
+      "language": "hinglish",
+      "pre_auth": false,
+      "source_ref": "Test Cases.docx §4.5 & v0.4.1 regression",
+      "title": "Hinglish fraud + mobile while unverified escalates immediately",
+      "turns": [
+        {
+          "text": "Mere card pe unauthorized charge hai, mobile 7107420369, agent se baat karao!",
+          "expected_tool": "escalate_to_human",
+          "expected_state": "ESCALATED",
+          "must_contain": [
+            "CARDS_AND_FRAUD"
+          ]
+        }
+      ]
+    }
+  ]
+}

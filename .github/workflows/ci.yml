@@ -1,0 +1,77 @@
+name: AU Vaani CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend + dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "./backend[dev]"
+      - name: Lint with ruff
+        run: ruff check backend data benchmarks
+      - name: Run unit & red-team tests (real Lua via fakeredis)
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/backend
+        run: pytest backend/tests/unit backend/tests/redteam -v
+      - name: Run 30-scenario offline benchmark
+        run: python benchmarks/run_benchmark.py --mode offline
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+
+  docker-trivy:
+    runs-on: ubuntu-latest
+    needs: [backend-check, frontend-build]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production backend image (no dev deps)
+        run: docker build --build-arg INSTALL_DEV=false -f backend/Dockerfile -t au-vaani-backend:ci .
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile -t au-vaani-frontend:ci .
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: au-vaani-backend:ci
+          format: table
+          exit-code: "0"
+          severity: CRITICAL,HIGH
+
+  terraform-validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
