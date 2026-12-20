@@ -1,12 +1,11 @@
 # AUreka Prototype Phase — Portal Submission Text (`v1.1.2`)
 
-**Fill in these 3 items BEFORE pasting into HackerEarth (only you can supply them):**
+
 
 | Field | Your Value to Fill In |
 | :--- | :--- |
-| GitHub Repository URL | `TODO_ADD_PUBLIC_OR_SHARED_GITHUB_URL` |
-| 1080p Demo Video URL | `TODO_ADD_DEMO_VIDEO_URL` |
-| Live URL field | Type exactly: `Local demo - Windows 11 + WSL2, no Docker (see docs/13_RUN_LOCAL_WSL_NO_DOCKER.md)` |
+| GitHub Repository URL | https://github.com/Akarashak51/AU-Vaani.git |
+
 
 The live-AWS measurements field is already answered honestly below (AWS credits were not yet provisioned).
 
